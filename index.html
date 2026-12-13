@@ -79,7 +79,7 @@ footer .admin-link:hover{text-decoration:underline}
 /* 관리자 오버레이 */
 #adminOverlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#2a1b4d,#100a1f);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
 #adminOverlay.open{display:flex}
-.admin-box{width:min(1100px,100%);background:#130f1e;border:1px solid #4a3a72;border-radius:14px;padding:30px;box-shadow:0 24px 80px rgba(139,92,246,.25);max-height:92vh;overflow-y:auto}
+.admin-box{width:min(1200px,100%);background:#130f1e;border:1px solid #4a3a72;border-radius:14px;padding:30px;box-shadow:0 24px 80px rgba(139,92,246,.25);max-height:92vh;overflow-y:auto}
 .admin-box h2{font-size:22px;margin:0 0 6px;color:#e6dcff}
 .admin-box p.sub{font-size:12px;color:#a19aaa;margin:0 0 20px}
 .admin-box input[type=password]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #4a3a72;background:#0d0a15;color:#f2eff8;font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.15em}
@@ -106,6 +106,12 @@ footer .admin-link:hover{text-decoration:underline}
 .detail-box dd { margin: 0; color: #e1dce9; word-break: break-all; }
 .clickable-row { cursor: pointer; transition: background 0.2s; }
 .clickable-row:hover { background: #1a1526 !important; }
+
+/* 메모 및 삭제 버튼 */
+.note-input { width: 100px; background: #17141f; border: 1px solid #3a2f4e; color: #e6dcff; padding: 4px 6px; border-radius: 4px; font-size: 11px; }
+.note-input:focus { outline: none; border-color: #a78bfa; }
+.btn-delete { background: none; border: none; color: #f87171; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+.btn-delete:hover { background: rgba(248,113,113,0.1); }
 
 @media(min-width:900px){
  .hero{padding:148px 0 132px}
@@ -427,8 +433,8 @@ footer .admin-link:hover{text-decoration:underline}
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: sessionId,
-          fpHash: "", // 기존 식별자 유지
-          jsData: {}, // 빈 데이터
+          fpHash: "",
+          jsData: {},
           events: eventsToSend
         })
       });
@@ -474,42 +480,18 @@ footer .admin-link:hover{text-decoration:underline}
 
       let html = `<div class="admin-meta">총 ${data.rows.length}건의 방문 기록 (표를 클릭하면 상세 정보가 열립니다)</div>`;
       html += `<div class="admin-scroll"><table><thead><tr>
-        <th>시간</th><th>IP</th><th>UA / 언어</th><th>기기 해시</th>
+        <th>시간</th><th>IP</th><th>UA / 언어</th><th>메모 / 관리</th>
       </tr></thead><tbody>`;
 
       data.rows.forEach((r, i) => {
         // 1. 기본 요약 줄 (클릭 시 상세정보 펼침)
         html += `<tr class="clickable-row" onclick="document.getElementById('detail-${i}').classList.toggle('open')">
-          <td>${r.ts.split('T')[0]}<br>${r.ts.split('T')[1].slice(0,8)}</td>
+          <td style="white-space:nowrap;">${r.ts.split('T')[0]}<br>${r.ts.split('T')[1].slice(0,8)}</td>
           <td>${r.ip}</td>
-          <td style="font-size:10px">${r.ua.substring(0,30)}...<br>${r.lang}</td>
-          <td>${r.fp_hash.substring(0,12)}...</td>
-        </tr>`;
-
-        // 2. 숨겨진 상세 정보 줄
-        let js = {};
-        try { js = JSON.parse(r.js_data || "{}"); } catch(e) {}
-        
-        html += `<tr class="detail-row" id="detail-${i}">
-          <td colspan="4">
-            <div class="detail-box">
-              <dt>GPU 벤더</dt><dd>${js.gpuVendor || "-"}</dd>
-              <dt>GPU 모델</dt><dd>${js.gpuRenderer || "-"}</dd>
-              <dt>화면 해상도</dt><dd>${js.screen || "-"}</dd>
-              <dt>CPU 코어</dt><dd>${js.cpuCores || "-"}</dd>
-              <dt>메모리</dt><dd>${js.deviceMemory || "-"}</dd>
-              <dt>타임존</dt><dd>${js.timezone || "-"}</dd>
-              <dt>플랫폼</dt><dd>${js.platform || "-"}</dd>
-              <dt>DNT 설정</dt><dd>${js.doNotTrack || "-"}</dd>
-              <dt>캔버스 해시</dt><dd>${js.canvasHash || "-"}</dd>
-              <dt>오디오 해시</dt><dd>${js.audioHash || "-"}</dd>
-              <dt>설치된 폰트</dt><dd>${(js.fonts && js.fonts.length) ? js.fonts.join(", ") : "-"}</dd>
-            </div>
-          </td>
-        </tr>`;
-      });
-      html += `</tbody></table></div>`;
-      resultBox.innerHTML = html;
-
-    } catch (err) {
-      errorText.textContent = "서버 연결 실패.
+          <td style="font-size:10px">${r.ua.substring(0,20)}...<br>${r.lang}</td>
+          <td style="display:flex; gap:5px; align-items:center;" onclick="event.stopPropagation()">
+            <input type="text" class="note-input" value="${r.note || ''}" 
+              onchange="saveNote(${r.id}, this.value)" 
+              onkeydown="if(event.key==='Enter') this.blur()" placeholder="메모...">
+            <button class="btn-delete" onclick="deleteRow(${r.id})" title="삭제">
+              <svg width="14" height="14" viewBox="0 0
