@@ -3,27 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09080d">
-<meta name="description" content="WWWW_1213 — Personal Portfolio">
 <title>WWWW_1213 — Portfolio</title>
 <style>
-:root{
-  --bg:#09080d;--surface:#111018;--surface2:#15131e;--line:#292333;
-  --purple:#a78bfa;--purple2:#8b5cf6;--text:#f2eff8;--muted:#a19aaa;
-  --soft:#c9c1d5;--max:1060px
-}
+:root{--bg:#09080d;--line:#292333;--purple:#a78bfa;--purple2:#8b5cf6;--text:#f2eff8;--muted:#a19aaa;--max:1060px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;line-height:1.7;letter-spacing:-.018em}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Pretendard,system-ui,sans-serif;line-height:1.7;letter-spacing:-.018em}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
 header{position:sticky;top:0;z-index:10;background:rgba(9,8,13,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(167,139,250,.12)}
 nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:15px;font-weight:750;letter-spacing:.045em}
-.logo span{color:var(--purple)}
-.links{display:flex;gap:32px;color:var(--muted);font-size:13px}
-.links a{transition:color .2s}
-.links a:hover{color:var(--purple)}
+.logo{font-size:15px;font-weight:750;letter-spacing:.045em}.logo span{color:var(--purple)}
+.links{display:flex;gap:32px;color:var(--muted);font-size:13px}.links a:hover{color:var(--purple)}
 .hero{padding:142px 0 130px;position:relative}
 .hero:before{content:"";position:absolute;width:480px;height:480px;right:-80px;top:30px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.13),rgba(139,92,246,0) 68%);pointer-events:none}
 .overline{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);font-weight:700}
@@ -43,18 +34,15 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 .about-grid{display:grid;grid-template-columns:.85fr 1.5fr;gap:16px}
 .panel{background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;padding:27px}
 .profile-mark{width:44px;height:44px;border-radius:12px;background:#211a31;border:1px solid #49356b;color:var(--purple);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:22px}
-.panel h3{font-size:18px;margin:0 0 7px}
-.panel p{color:var(--muted);font-size:13px;margin:0}
+.panel h3{font-size:18px;margin:0 0 7px}.panel p{color:var(--muted);font-size:13px;margin:0}
 .info-list{display:grid;grid-template-columns:110px 1fr;row-gap:12px;font-size:13px}
-.info-list dt{color:#82798d}
-.info-list dd{margin:0;color:#e1dce9}
+.info-list dt{color:#82798d}.info-list dd{margin:0;color:#e1dce9}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .project{min-height:205px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s}
 .project:hover{border-color:#654c91;transform:translateY(-3px)}
 .project-meta{display:flex;justify-content:space-between;align-items:center;color:#82798d;font-size:11px;letter-spacing:.08em}
 .project-index{color:var(--purple);font-weight:700}
-.project h3{font-size:19px;margin:25px 0 7px}
-.project p{max-width:390px}
+.project h3{font-size:19px;margin:25px 0 7px}.project p{max-width:390px}
 .project-foot{margin-top:24px;color:var(--purple);font-size:12px}
 .cert-layout{display:grid;gap:16px}
 .cert-group{background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;padding:24px 27px}
@@ -72,426 +60,122 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 .contact-thumb{width:64px;height:64px;border-radius:16px;background:#211a31;border:1px solid #49356b;display:flex;align-items:center;justify-content:center;color:#e6dcff;font-weight:800;font-size:20px;line-height:1}
 .contact-name{font-size:15px;font-weight:650;color:var(--text)}
 footer{border-top:1px solid var(--line);padding:26px 0 38px;color:#716a7b;font-size:11px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.04em}
-footer a{color:var(--purple)}
-footer .admin-link{cursor:pointer;color:var(--purple);margin-left:8px}
-footer .admin-link:hover{text-decoration:underline}
-
-/* 관리자 오버레이 */
+footer a{color:var(--purple)}footer .admin-link{cursor:pointer;color:var(--purple);margin-left:8px}
 #adminOverlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#2a1b4d,#100a1f);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
 #adminOverlay.open{display:flex}
 .admin-box{width:min(1200px,100%);background:#130f1e;border:1px solid #4a3a72;border-radius:14px;padding:30px;box-shadow:0 24px 80px rgba(139,92,246,.25);max-height:92vh;overflow-y:auto}
 .admin-box h2{font-size:22px;margin:0 0 6px;color:#e6dcff}
 .admin-box p.sub{font-size:12px;color:#a19aaa;margin:0 0 20px}
-.admin-box input[type=password]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #4a3a72;background:#0d0a15;color:#f2eff8;font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.15em}
-.admin-box input[type=password]:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.admin-box input[type=password]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #4a3a72;background:#0d0a15;color:#f2eff8;font-family:ui-monospace;font-size:15px;letter-spacing:.15em}
 .admin-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.admin-row button{flex:1;padding:11px 14px;border-radius:8px;border:1px solid var(--purple2);background:var(--purple2);color:white;font-size:13px;font-weight:650;cursor:pointer;transition:.15s}
+.admin-row button{flex:1;padding:11px 14px;border-radius:8px;border:1px solid var(--purple2);background:var(--purple2);color:white;font-size:13px;font-weight:650;cursor:pointer}
 .admin-row button.ghost{background:transparent;color:#c9c1d5;border-color:#3a2f4e}
-.admin-row button:hover{filter:brightness(1.1)}
 .admin-error{color:#f87171;font-size:12px;margin-top:10px;min-height:16px}
 .admin-result{margin-top:20px;font-size:12px}
-.admin-result table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:11px}
+.admin-result table{width:100%;border-collapse:collapse;font-family:ui-monospace;font-size:11px}
 .admin-result th,.admin-result td{border:1px solid #2a2238;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-all}
 .admin-result th{background:#1a1526;color:var(--purple);font-weight:600;position:sticky;top:0}
-.admin-result tbody tr:nth-child(even){background:#120e1c}
 .admin-scroll{max-height:65vh;overflow:auto;border:1px solid #2a2238;border-radius:8px;margin-top:10px}
-.admin-meta{font-size:11px;color:#a19aaa;margin-bottom:10px}
-
-/* 관리자 상세 정보 클릭해서 열기 */
-.detail-row { display: none; background: #0d0a15 !important; }
-.detail-row.open { display: table-row; }
-.detail-row td { padding: 10px 15px !important; border-bottom: 2px solid #2a2238; }
-.detail-box { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 11px; text-align: left; }
-.detail-box dt { color: #a78bfa; font-weight: 600; }
-.detail-box dd { margin: 0; color: #e1dce9; word-break: break-all; }
-.clickable-row { cursor: pointer; transition: background 0.2s; }
-.clickable-row:hover { background: #1a1526 !important; }
-
-/* 메모 및 삭제 버튼 */
-.note-input { width: 100px; background: #17141f; border: 1px solid #3a2f4e; color: #e6dcff; padding: 4px 6px; border-radius: 4px; font-size: 11px; }
-.note-input:focus { outline: none; border-color: #a78bfa; }
-.btn-delete { background: none; border: none; color: #f87171; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
-.btn-delete:hover { background: rgba(248,113,113,0.1); }
-
-@media(min-width:900px){
- .hero{padding:148px 0 132px}
- h1{font-size:clamp(56px,6.2vw,88px);margin:24px 0 20px}
- .about-grid{grid-template-columns:.8fr 1.6fr;gap:20px}
- .panel{padding:30px}
- .cards{gap:20px}
- .project{min-height:220px}
- .cert-layout{gap:20px}
- .cert-group{padding:28px 30px}
- .cert-list{gap:14px}
- .contact-grid{gap:20px}
- .contact-card{padding:34px 24px}
- .contact-thumb{width:72px;height:72px;font-size:22px}
-}
-@media(max-width:680px){
- html{scroll-padding-top:66px}
- .wrap{width:calc(100% - 28px)}
- nav{height:58px}
- .links{gap:12px;font-size:11px}
- .hero{padding:64px 0 56px}
- .hero:before{width:240px;height:240px;right:-80px;top:15px}
- h1{font-size:clamp(34px,10vw,52px);margin:16px 0 14px}
- .lead{font-size:14px;line-height:1.75}
- .hero-bottom{flex-wrap:wrap;gap:12px;margin-top:24px}
- section{padding:36px 0}
- .section-top{margin-bottom:14px}
- h2{font-size:22px}
- .about-grid,.cards,.cert-list{grid-template-columns:1fr;gap:12px}
- .panel{padding:18px}
- .profile-mark{width:38px;height:38px;font-size:16px;margin-bottom:14px;border-radius:10px}
- .info-list{grid-template-columns:88px 1fr;row-gap:9px;font-size:12px}
- .project{min-height:auto;padding:18px}
- .project h3{margin:16px 0 6px;font-size:17px}
- .project-foot{margin-top:14px}
- .cert-group{padding:18px}
- .cert-item{padding:12px 14px}
- .cert-name{font-size:13px}
- .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .contact-card{padding:18px 10px;gap:10px}
- .contact-thumb{width:50px;height:50px;border-radius:13px;font-size:16px}
- .contact-name{font-size:13px}
- footer{padding:20px 0 28px;flex-direction:column;gap:8px}
- .admin-box{padding:20px}
-}
-@media(max-width:390px){.links{gap:9px;font-size:10px}.logo{font-size:13px}}
+.detail-row{display:none;background:#0d0a15!important}.detail-row.open{display:table-row}
+.detail-row td{padding:10px 15px!important;border-bottom:2px solid #2a2238}
+.detail-box{display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:11px;text-align:left}
+.detail-box dt{color:#a78bfa;font-weight:600}.detail-box dd{margin:0;color:#e1dce9;word-break:break-all}
+.clickable-row{cursor:pointer}.clickable-row:hover{background:#1a1526!important}
+.note-input{width:90px;background:#17141f;border:1px solid #3a2f4e;color:#e6dcff;padding:4px;border-radius:4px;font-size:11px}
+.btn-delete{background:none;border:none;color:#f87171;cursor:pointer;padding:4px;font-size:14px}
+@media(min-width:900px){.hero{padding:148px 0 132px}h1{font-size:clamp(56px,6.2vw,88px)}.about-grid{grid-template-columns:.8fr 1.6fr;gap:20px}.panel{padding:30px}.cards{gap:20px}.project{min-height:220px}.cert-layout{gap:20px}.cert-group{padding:28px 30px}.contact-grid{gap:20px}.contact-card{padding:34px 24px}.contact-thumb{width:72px;height:72px;font-size:22px}}
+@media(max-width:680px){.wrap{width:calc(100% - 28px)}nav{height:58px}.links{gap:12px;font-size:11px}.hero{padding:64px 0 56px}h1{font-size:clamp(34px,10vw,52px)}section{padding:36px 0}.about-grid,.cards,.cert-list,.contact-grid{grid-template-columns:1fr;gap:12px}footer{flex-direction:column;gap:8px;padding:20px 0}}
 </style>
 </head>
 <body>
-<header>
- <nav class="wrap">
-  <a class="logo" href="#home">WWWW_1213<span>.</span></a>
-  <div class="links">
-   <a href="#about">About</a>
-   <a href="#projects">Projects</a>
-   <a href="#certificates">Certificates</a>
-   <a href="#contact">Contact Me</a>
-  </div>
- </nav>
-</header>
+<header><nav class="wrap"><a class="logo" href="#home">WWWW_1213<span>.</span></a><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact Me</a></div></nav></header>
 <main>
- <section class="hero wrap" id="home">
-  <div class="overline">PERSONAL PORTFOLIO</div>
-  <h1>Building things.<br><span class="accent">Learning always.</span></h1>
-  <p class="lead">안녕하세요, ICT Specialist(정보통신기술 전문가)를 목표로 성장 중인 WWWW_1213입니다.<br>관심 있는 기술을 배우고 직접 시도하며, 그 과정과 결과를 차분히 기록합니다.</p>
-  <div class="hero-bottom">
-   <a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
-   <span class="small-note">A little progress, every day.</span>
-  </div>
- </section>
-
- <section class="wrap" id="about">
-  <div class="section-top"><div><div class="section-label">01 — ABOUT</div><h2>자기소개</h2></div><div class="section-aside">INTRODUCTION</div></div>
-  <div class="about-grid">
-   <article class="panel">
-    <div class="profile-mark">W.</div>
-    <h3>WWWW_1213</h3>
-    <p>ICT Specialist(정보통신기술 전문가)를 꿈꾸며 기술을 배우고 탐구합니다.</p>
-   </article>
-   <article class="panel">
-    <dl class="info-list">
-     <dt>INTERESTS</dt><dd>IT · 네트워크 · 정보통신기술</dd>
-     <dt>FOCUS</dt><dd>꾸준한 학습과 자격 취득 · 실전 프로젝트</dd>
-     <dt>APPROACH</dt><dd>Learn · Make · Improve</dd>
-     <dt>GOAL</dt><dd>ICT Specialist (정보통신기술 전문가)</dd>
-    </dl>
-   </article>
-  </div>
- </section>
-
- <section class="wrap" id="projects">
-  <div class="section-top"><div><div class="section-label">02 — PROJECTS</div><h2>프로젝트</h2></div><div class="section-aside">SELECTED WORK</div></div>
-  <div class="cards">
-   <article class="panel project">
-    <div><div class="project-meta"><span>WEB / 001</span><span class="project-index">01</span></div><h3>프로젝트 제목</h3><p>프로젝트의 목적과 주요 기능, 사용한 기술을 간결하게 소개하는 공간입니다.</p></div>
-    <div class="project-foot">프로젝트 설명 추가 예정　↗</div>
-   </article>
-   <article class="panel project">
-    <div><div class="project-meta"><span>PERSONAL / 002</span><span class="project-index">02</span></div><h3>새로운 작업</h3><p>직접 만든 결과물과 해결한 문제, 작업 과정에서 배운 점을 기록해 보세요.</p></div>
-    <div class="project-foot">프로젝트 설명 추가 예정　↗</div>
-   </article>
-  </div>
- </section>
-
- <section class="wrap" id="certificates">
-  <div class="section-top"><div><div class="section-label">03 — CERTIFICATES</div><h2>자격증</h2></div><div class="section-aside">CREDENTIALS</div></div>
-  <div class="cert-layout">
-   <div class="cert-group">
-    <div class="cert-group-head">
-     <span class="cert-group-title">ACQUIRED · 취득 완료</span>
-     <span class="cert-group-sub">04</span>
-    </div>
-    <div class="cert-list">
-     <div class="cert-item"><span class="cert-name">ITQ OS MASTER</span><span class="cert-badge">취득</span></div>
-     <div class="cert-item"><span class="cert-name">GTQ 1급</span><span class="cert-badge">취득</span></div>
-     <div class="cert-item"><span class="cert-name">컴퓨터활용능력 1급</span><span class="cert-badge">취득</span></div>
-     <div class="cert-item"><span class="cert-name">워드프로세서 1급</span><span class="cert-badge">취득</span></div>
-    </div>
-   </div>
-   <div class="cert-group">
-    <div class="cert-group-head">
-     <span class="cert-group-title">UPCOMING · 추후 추가 예정</span>
-     <span class="cert-group-sub">02</span>
-    </div>
-    <div class="cert-list">
-     <div class="cert-item"><span class="cert-name">정보기기운용기능사</span><span class="cert-badge upcoming">준비 중</span></div>
-     <div class="cert-item"><span class="cert-name">위험물기능사</span><span class="cert-badge upcoming">준비 중</span></div>
-    </div>
-   </div>
-  </div>
- </section>
-
- <section class="wrap" id="contact">
-  <div class="section-top"><div><div class="section-label">04 — CONTACT ME</div><h2>Contact Me</h2></div><div class="section-aside">CHANNELS</div></div>
-  <div class="contact-grid">
-   <a class="contact-card" href="https://x.com/wwww_1213" target="_blank" rel="noopener noreferrer">
-    <div class="contact-thumb">X</div>
-    <span class="contact-name">Twitter</span>
-   </a>
-   <a class="contact-card" href="https://t.me/WWWW_12133" target="_blank" rel="noopener noreferrer">
-    <div class="contact-thumb">T</div>
-    <span class="contact-name">Telegram</span>
-   </a>
-   <a class="contact-card" href="https://discord.com/users/1551051121034924124" target="_blank" rel="noopener noreferrer">
-    <div class="contact-thumb">D</div>
-    <span class="contact-name">Discord</span>
-   </a>
-  </div>
- </section>
+<section class="hero wrap" id="home">
+<div class="overline">PERSONAL PORTFOLIO</div>
+<h1>Building things.<br><span class="accent">Learning always.</span></h1>
+<p class="lead">안녕하세요, ICT Specialist(정보통신기술 전문가)를 목표로 성장 중인 WWWW_1213입니다.<br>관심 있는 기술을 배우고 직접 시도하며, 그 과정과 결과를 차분히 기록합니다.</p>
+<div class="hero-bottom"><a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a><span class="small-note">A little progress, every day.</span></div>
+</section>
+<section class="wrap" id="about">
+<div class="section-top"><div><div class="section-label">01 — ABOUT</div><h2>자기소개</h2></div><div class="section-aside">INTRODUCTION</div></div>
+<div class="about-grid">
+<article class="panel"><div class="profile-mark">W.</div><h3>WWWW_1213</h3><p>ICT Specialist(정보통신기술 전문가)를 꿈꾸며 기술을 배우고 탐구합니다.</p></article>
+<article class="panel"><dl class="info-list"><dt>INTERESTS</dt><dd>IT · 네트워크 · 정보통신기술</dd><dt>FOCUS</dt><dd>꾸준한 학습과 자격 취득 · 실전 프로젝트</dd><dt>APPROACH</dt><dd>Learn · Make · Improve</dd><dt>GOAL</dt><dd>ICT Specialist (정보통신기술 전문가)</dd></dl></article>
+</div>
+</section>
+<section class="wrap" id="projects">
+<div class="section-top"><div><div class="section-label">02 — PROJECTS</div><h2>프로젝트</h2></div><div class="section-aside">SELECTED WORK</div></div>
+<div class="cards">
+<article class="panel project"><div><div class="project-meta"><span>WEB / 001</span><span class="project-index">01</span></div><h3>프로젝트 제목</h3><p>프로젝트의 목적과 주요 기능, 사용한 기술을 간결하게 소개하는 공간입니다.</p></div><div class="project-foot">프로젝트 설명 추가 예정　↗</div></article>
+<article class="panel project"><div><div class="project-meta"><span>PERSONAL / 002</span><span class="project-index">02</span></div><h3>새로운 작업</h3><p>직접 만든 결과물과 해결한 문제, 작업 과정에서 배운 점을 기록해 보세요.</p></div><div class="project-foot">프로젝트 설명 추가 예정　↗</div></article>
+</div>
+</section>
+<section class="wrap" id="certificates">
+<div class="section-top"><div><div class="section-label">03 — CERTIFICATES</div><h2>자격증</h2></div><div class="section-aside">CREDENTIALS</div></div>
+<div class="cert-layout">
+<div class="cert-group"><div class="cert-group-head"><span class="cert-group-title">ACQUIRED · 취득 완료</span><span class="cert-group-sub">04</span></div><div class="cert-list"><div class="cert-item"><span class="cert-name">ITQ OS MASTER</span><span class="cert-badge">취득</span></div><div class="cert-item"><span class="cert-name">GTQ 1급</span><span class="cert-badge">취득</span></div><div class="cert-item"><span class="cert-name">컴퓨터활용능력 1급</span><span class="cert-badge">취득</span></div><div class="cert-item"><span class="cert-name">워드프로세서 1급</span><span class="cert-badge">취득</span></div></div></div>
+<div class="cert-group"><div class="cert-group-head"><span class="cert-group-title">UPCOMING · 추후 추가 예정</span><span class="cert-group-sub">02</span></div><div class="cert-list"><div class="cert-item"><span class="cert-name">정보기기운용기능사</span><span class="cert-badge upcoming">준비 중</span></div><div class="cert-item"><span class="cert-name">위험물기능사</span><span class="cert-badge upcoming">준비 중</span></div></div></div>
+</div>
+</section>
+<section class="wrap" id="contact">
+<div class="section-top"><div><div class="section-label">04 — CONTACT ME</div><h2>Contact Me</h2></div><div class="section-aside">CHANNELS</div></div>
+<div class="contact-grid">
+<a class="contact-card" href="https://x.com/wwww_1213" target="_blank"><div class="contact-thumb">X</div><span class="contact-name">Twitter</span></a>
+<a class="contact-card" href="https://t.me/WWWW_12133" target="_blank"><div class="contact-thumb">T</div><span class="contact-name">Telegram</span></a>
+<a class="contact-card" href="https://discord.com/users/1551051121034924124" target="_blank"><div class="contact-thumb">D</div><span class="contact-name">Discord</span></a>
+</div>
+</section>
 </main>
-<footer class="wrap">
- <span>© 2026 WWWW_1213<a class="admin-link" id="adminTrigger" href="#admin">@wwww1214</a></span>
- <a href="#home">Back to top ↑</a>
-</footer>
+<footer class="wrap"><span>© 2026 WWWW_1213<a class="admin-link" id="adminTrigger" href="#admin">@wwww1214</a></span><a href="#home">Back to top ↑</a></footer>
 
-<div id="adminOverlay" aria-hidden="true">
- <div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-  <h2 id="adminTitle">관리자 접근</h2>
-  <p class="sub">비밀번호를 입력하면 수집된 방문자 로그를 조회합니다.</p>
-  <input type="password" id="adminPass" placeholder="•••••••••" autocomplete="off" inputmode="numeric">
-  <div class="admin-error" id="adminError"></div>
-  <div class="admin-row">
-   <button id="adminSubmit">확인</button>
-   <button class="ghost" id="adminClose">닫기</button>
-  </div>
-  <div class="admin-result" id="adminResult"></div>
- </div>
+<div id="adminOverlay">
+<div class="admin-box">
+<h2>관리자 접근</h2><p class="sub">비밀번호를 입력하면 수집된 로그를 조회합니다.</p>
+<input type="password" id="adminPass" placeholder="•••••••••" inputmode="numeric">
+<div class="admin-error" id="adminError"></div>
+<div class="admin-row"><button id="adminSubmit">확인</button><button class="ghost" id="adminClose">닫기</button></div>
+<div class="admin-result" id="adminResult"></div>
+</div>
 </div>
 
 <script>
-(() => {
-  "use strict";
-  const $ = (id) => document.getElementById(id);
-
-  /* ───── 1. 기기 정보 수집 함수 ───── */
-  function getWebGL() {
-    try {
-      const c = document.createElement("canvas");
-      const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
-      if (!gl) return { vendor: "unavailable", renderer: "unavailable" };
-      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-      return {
-        vendor: String(dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR)),
-        renderer: String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER))
-      };
-    } catch (e) { return { vendor: "error", renderer: "error" }; }
-  }
-
-  function canvasHash() {
-    try {
-      const c = document.createElement("canvas");
-      const ctx = c.getContext("2d");
-      ctx.textBaseline = "top";
-      ctx.font = "14px 'Arial'";
-      ctx.fillStyle = "#f60"; ctx.fillRect(125, 1, 62, 20);
-      ctx.fillStyle = "#069"; ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃", 2, 15);
-      ctx.fillStyle = "rgba(102,204,0,0.7)"; ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃", 4, 17);
-      const data = c.toDataURL();
-      let h = 0x811c9dc5;
-      for (let i = 0; i < data.length; i++) { h ^= data.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
-      return h.toString(16).padStart(8, "0");
-    } catch (e) { return "blocked"; }
-  }
-
-  async function audioHash() {
-    try {
-      const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-      if (!AC) return "unsupported";
-      const ctx = new AC(1, 5000, 44100);
-      const osc = ctx.createOscillator();
-      osc.type = "triangle"; osc.frequency.value = 10000;
-      const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -50; comp.knee.value = 40; comp.ratio.value = 12;
-      comp.attack.value = 0; comp.release.value = 0.25;
-      osc.connect(comp).connect(ctx.destination);
-      osc.start(0);
-      const buf = await ctx.startRendering();
-      const data = buf.getChannelData(0);
-      let sum = 0;
-      for (let i = 4500; i < 5000; i++) sum += Math.abs(data[i]);
-      return sum.toFixed(6);
-    } catch (e) { return "blocked"; }
-  }
-
-  function detectFonts() {
-    try {
-      const base = ["monospace", "sans-serif", "serif"];
-      const probe = ["Arial","Arial Black","Calibri","Cambria","Comic Sans MS","Consolas",
-        "Courier New","Georgia","Helvetica","Impact","Lucida Console","Malgun Gothic","맑은 고딕",
-        "Menlo","MS Gothic","Noto Sans KR","Pretendard","Segoe UI","Tahoma","Times New Roman",
-        "Trebuchet MS","Verdana","나눔고딕","굴림","돋움","바탕"];
-      const span = document.createElement("span");
-      span.textContent = "mmmmmmmmmmlli";
-      span.style.cssText = "position:absolute;left:-9999px;font-size:72px;visibility:hidden";
-      document.body.appendChild(span);
-      const baselines = {};
-      for (const b of base) { span.style.fontFamily = b; baselines[b] = span.offsetWidth; }
-      const found = [];
-      for (const f of probe) {
-        for (const b of base) {
-          span.style.fontFamily = `"${f}", ${b}`;
-          if (span.offsetWidth !== baselines[b]) { found.push(f); break; }
-        }
-      }
-      span.remove();
-      return found;
-    } catch (e) { return []; }
-  }
-
-  async function sha256(str) {
-    const buf = new TextEncoder().encode(str);
-    const dig = await crypto.subtle.digest("SHA-256", buf);
-    return [...new Uint8Array(dig)].map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  /* ───── 2. 데이터 수집, 전송 및 행동 로그 배치 ───── */
-  let eventLog = [];
-  let sessionId = Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
-  let isCollected = false;
-
-  function logEvent(type, detail = "") {
-    eventLog.push({ t: new Date().toISOString(), type, detail });
-  }
-
-  window.addEventListener("mousedown", (e) => logEvent("click", `X:${e.clientX} Y:${e.clientY}`));
-  window.addEventListener("scroll", () => logEvent("scroll", `Y:${window.scrollY}`));
-  window.addEventListener("copy", () => logEvent("copy", "c"));
-
-  async function collectAndSend() {
-    if (isCollected) return;
-    isCollected = true;
-    try {
-      const nav = navigator, scr = screen;
-      const gl = getWebGL();
-      
-      const jsData = {
-        userAgent: nav.userAgent,
-        platform: nav.platform,
-        language: nav.language,
-        languages: (nav.languages || []).join(", "),
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        screen: `${scr.width}x${scr.height} @${window.devicePixelRatio}x`,
-        cpuCores: nav.hardwareConcurrency || "n/a",
-        deviceMemory: nav.deviceMemory ? `${nav.deviceMemory}GB` : "n/a",
-        gpuVendor: gl.vendor,
-        gpuRenderer: gl.renderer,
-        canvasHash: canvasHash(),
-        audioHash: await audioHash(),
-        fonts: detectFonts(),
-        doNotTrack: nav.doNotTrack || "unset"
-      };
-
-      const fpString = JSON.stringify(jsData) + nav.userAgent + scr.width + scr.height;
-      const fpHash = await sha256(fpString);
-
-      await fetch('https://wwww1213.cloud/collect', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionId: sessionId,
-          fpHash: fpHash,
-          jsData: jsData,
-          events: eventLog
-        })
-      });
-    } catch (e) {
-      console.error("수집 에러:", e);
-    }
-  }
-
-  // 5초마다 수집된 행동 로그 전송
-  setInterval(async () => {
-    if (eventLog.length === 0) return;
-    const eventsToSend = [...eventLog];
-    eventLog = []; // 전송 대기열 초기화
-    try {
-      await fetch('https://wwww1213.cloud/collect', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionId: sessionId,
-          fpHash: "",
-          jsData: {},
-          events: eventsToSend
-        })
-      });
-    } catch (e) {}
-  }, 5000);
-
-  /* ───── 3. 관리자 오버레이 및 로그 조회 ───── */
-  const overlay = $("adminOverlay");
-  const passInput = $("adminPass");
-  const errorText = $("adminError");
-  const resultBox = $("adminResult");
-
-  $("adminTrigger").addEventListener("click", (e) => {
-    e.preventDefault();
-    overlay.classList.add("open");
-    passInput.value = "";
-    errorText.textContent = "";
-    resultBox.innerHTML = "";
-    passInput.focus();
-  });
-
-  $("adminClose").addEventListener("click", () => overlay.classList.remove("open"));
-
-  $("adminSubmit").addEventListener("click", async () => {
-    const pw = passInput.value.trim();
-    errorText.textContent = "";
-    resultBox.innerHTML = "조회 중...";
-
-    try {
-      const res = await fetch(`https://wwww1213.cloud/logs?pw=${encodeURIComponent(pw)}`);
-      const data = await res.json();
-      
-      if (!data.ok) {
-        errorText.textContent = "비밀번호가 틀렸습니다.";
-        resultBox.innerHTML = "";
-        return;
-      }
-
-      if (data.rows.length === 0) {
-        resultBox.innerHTML = "수집된 데이터가 없습니다.";
-        return;
-      }
-
-      let html = `<div class="admin-meta">총 ${data.rows.length}건의 방문 기록 (표를 클릭하면 상세 정보가 열립니다)</div>`;
-      html += `<div class="admin-scroll"><table><thead><tr>
-        <th>시간</th><th>IP</th><th>UA / 언어</th><th>메모 / 관리</th>
-      </tr></thead><tbody>`;
-
-      data.rows.forEach((r, i) => {
-        // 1. 기본 요약 줄 (클릭 시 상세정보 펼침)
-        html += `<tr class="clickable-row" onclick="document.getElementById('detail-${i}').classList.toggle('open')">
-          <td style="white-space:nowrap;">${r.ts.split('T')[0]}<br>${r.ts.split('T')[1].slice(0,8)}</td>
-          <td>${r.ip}</td>
-          <td style="font-size:10px">${r.ua.substring(0,20)}...<br>${r.lang}</td>
-          <td style="display:flex; gap:5px; align-items:center;" onclick="event.stopPropagation()">
-            <input type="text" class="note-input" value="${r.note || ''}" 
-              onchange="saveNote(${r.id}, this.value)" 
-              onkeydown="if(event.key==='Enter') this.blur()" placeholder="메모...">
-            <button class="btn-delete" onclick="deleteRow(${r.id})" title="삭제">
-              <svg width="14" height="14" viewBox="0 0
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+function getWebGL(){try{const c=document.createElement("canvas"),gl=c.getContext("webgl")||c.getContext("experimental-webgl");if(!gl)return{vendor:"unavailable",renderer:"unavailable"};const dbg=gl.getExtension("WEBGL_debug_renderer_info");return{vendor:String(dbg?gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR)),renderer:String(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))}}catch(e){return{vendor:"error",renderer:"error"}}}
+function canvasHash(){try{const c=document.createElement("canvas"),ctx=c.getContext("2d");ctx.textBaseline="top";ctx.font="14px 'Arial'";ctx.fillStyle="#f60";ctx.fillRect(125,1,62,20);ctx.fillStyle="#069";ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃",2,15);ctx.fillStyle="rgba(102,204,0,0.7)";ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃",4,17);const d=c.toDataURL();let h=0x811c9dc5;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=(h*0x01000193)>>>0}return h.toString(16).padStart(8,"0")}catch(e){return"blocked"}}
+async function audioHash(){try{const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC)return"unsupported";const ctx=new AC(1,5000,44100),osc=ctx.createOscillator();osc.type="triangle";osc.frequency.value=10000;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-50;comp.knee.value=40;comp.ratio.value=12;comp.attack.value=0;comp.release.value=0.25;osc.connect(comp).connect(ctx.destination);osc.start(0);const buf=await ctx.startRendering(),data=buf.getChannelData(0);let sum=0;for(let i=4500;i<5000;i++)sum+=Math.abs(data[i]);return sum.toFixed(6)}catch(e){return"blocked"}}
+function detectFonts(){try{const base=["monospace","sans-serif","serif"],probe=["Arial","Calibri","Consolas","Helvetica","Impact","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI","Tahoma","Verdana","나눔고딕","굴림","돋움","바탕"];const span=document.createElement("span");span.textContent="mmmmmmmmmmlli";span.style.cssText="position:absolute;left:-9999px;font-size:72px;visibility:hidden";document.body.appendChild(span);const baselines={};for(const b of base){span.style.fontFamily=b;baselines[b]=span.offsetWidth}const found=[];for(const f of probe){for(const b of base){span.style.fontFamily=`"${f}", ${b}`;if(span.offsetWidth!==baselines[b]){found.push(f);break}}}span.remove();return found}catch(e){return[]}}
+async function sha256(str){const buf=new TextEncoder().encode(str),dig=await crypto.subtle.digest("SHA-256",buf);return[...new Uint8Array(dig)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+let eventLog=[],sessionId=Math.random().toString(36).substring(2,15)+Date.now().toString(36),isCollected=!1;
+function logEvent(t,d=""){eventLog.push({t:new Date().toISOString(),type:t,detail:d})}
+window.addEventListener("mousedown",e=>logEvent("click",`X:${e.clientX} Y:${e.clientY}`));
+window.addEventListener("scroll",()=>logEvent("scroll",`Y:${window.scrollY}`));
+window.addEventListener("copy",()=>logEvent("copy","c"));
+async function collectAndSend(){if(isCollected)return;isCollected=!0;try{const nav=navigator,scr=screen,gl=getWebGL();const jsData={userAgent:nav.userAgent,platform:nav.platform,language:nav.language,languages:(nav.languages||[]).join(", "),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,screen:`${scr.width}x${scr.height} @${window.devicePixelRatio}x`,cpuCores:nav.hardwareConcurrency||"n/a",deviceMemory:nav.deviceMemory?`${nav.deviceMemory}GB`:"n/a",gpuVendor:gl.vendor,gpuRenderer:gl.renderer,canvasHash:canvasHash(),audioHash:await audioHash(),fonts:detectFonts(),doNotTrack:nav.doNotTrack||"unset"};const fpString=JSON.stringify(jsData)+nav.userAgent+scr.width+scr.height,fpHash=await sha256(fpString);await fetch('https://wwww1213.cloud/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sessionId,fpHash:fpHash,jsData:jsData,events:eventLog})})}catch(e){console.error("수집 에러:",e)}}
+setInterval(async()=>{if(eventLog.length===0)return;const e=[...eventLog];eventLog=[];try{await fetch('https://wwww1213.cloud/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sessionId,fpHash:"",jsData:{},events:e})})}catch(e){}},5000);
+const overlay=$("adminOverlay"),passInput=$("adminPass"),errorText=$("adminError"),resultBox=$("adminResult");
+$("adminTrigger").addEventListener("click",e=>{e.preventDefault();overlay.classList.add("open");passInput.value="";errorText.textContent="";resultBox.innerHTML="";passInput.focus()});
+$("adminClose").addEventListener("click",()=>overlay.classList.remove("open"));
+window.saveNote=async(id,v)=>{await fetch('https://wwww1213.cloud/note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,note:v,pw:"207310901"})})};
+window.deleteRow=async(id)=>{if(!confirm("삭제?"))return;await fetch('https://wwww1213.cloud/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,pw:"207310901"})});$("adminSubmit").click()};
+$("adminSubmit").addEventListener("click",async()=>{
+const pw=passInput.value.trim();errorText.textContent="";resultBox.innerHTML="조회 중...";
+try{
+const res=await fetch(`https://wwww1213.cloud/logs?pw=${encodeURIComponent(pw)}`),data=await res.json();
+if(!data.ok){errorText.textContent="비밀번호가 틀렸습니다.";resultBox.innerHTML="";return}
+if(data.rows.length===0){resultBox.innerHTML="수집된 데이터가 없습니다.";return}
+let html=`<div class="admin-meta">총 ${data.rows.length}건 (클릭 시 상세)</div><div class="admin-scroll"><table><thead><tr><th>시간</th><th>IP</th><th>UA</th><th>메모/관리</th></tr></thead><tbody>`;
+data.rows.forEach((r,i)=>{
+html+=`<tr class="clickable-row" onclick="document.getElementById('detail-${i}').classList.toggle('open')"><td>${r.ts.split('T')[0]}<br>${r.ts.split('T')[1].slice(0,8)}</td><td>${r.ip}</td><td style="font-size:10px">${r.ua.substring(0,20)}...</td><td style="display:flex;gap:5px" onclick="event.stopPropagation()"><input class="note-input" value="${(r.note||'').replace(/"/g,'&quot;')}" onchange="saveNote(${r.id},this.value)" onkeydown="if(event.key==='Enter')this.blur()" placeholder="메모"><button class="btn-delete" onclick="deleteRow(${r.id})">🗑️</button></td></tr>`;
+let js={};try{js=JSON.parse(r.js_data||"{}")}catch(e){}
+html+=`<tr class="detail-row" id="detail-${i}"><td colspan="4"><div class="detail-box"><dt>GPU</dt><dd>${js.gpuRenderer||"-"}</dd><dt>해상도</dt><dd>${js.screen||"-"}</dd><dt>CPU</dt><dd>${js.cpuCores||"-"}</dd><dt>메모리</dt><dd>${js.deviceMemory||"-"}</dd><dt>타임존</dt><dd>${js.timezone||"-"}</dd><dt>폰트</dt><dd>${(js.fonts&&js.fonts.length)?js.fonts.join(", "):"-"}</dd></div></td></tr>`;
+});
+html+=`</tbody></table></div>`;resultBox.innerHTML=html;
+}catch(err){errorText.textContent="서버 연결 실패";resultBox.innerHTML=""}
+});
+window.addEventListener("DOMContentLoaded",()=>collectAndSend());
+})();
+</script>
+</body>
+</html>
