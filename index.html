@@ -97,6 +97,7 @@ footer a{color:var(--purple)}footer .admin-link{cursor:pointer;color:var(--purpl
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
+
   function getWebGL(){try{const c=document.createElement("canvas"),gl=c.getContext("webgl")||c.getContext("experimental-webgl");if(!gl)return{vendor:"unavailable",renderer:"unavailable"};const dbg=gl.getExtension("WEBGL_debug_renderer_info");return{vendor:String(dbg?gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR)),renderer:String(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))}}catch(e){return{vendor:"error",renderer:"error"}}}
   function canvasHash(){try{const c=document.createElement("canvas"),ctx=c.getContext("2d");ctx.textBaseline="top";ctx.font="14px 'Arial'";ctx.fillStyle="#f60";ctx.fillRect(125,1,62,20);ctx.fillStyle="#069";ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃",2,15);ctx.fillStyle="rgba(102,204,0,0.7)";ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃",4,17);const d=c.toDataURL();let h=0x811c9dc5;for(let i=0;i<d.length;i++){h^=d.charCodeAt(i);h=(h*0x01000193)>>>0}return h.toString(16).padStart(8,"0")}catch(e){return"blocked"}}
   async function audioHash(){try{const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC)return"unsupported";const ctx=new AC(1,5000,44100),osc=ctx.createOscillator();osc.type="triangle";osc.frequency.value=10000;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-50;comp.knee.value=40;comp.ratio.value=12;comp.attack.value=0;comp.release.value=0.25;osc.connect(comp).connect(ctx.destination);osc.start(0);const buf=await ctx.startRendering(),data=buf.getChannelData(0);let sum=0;for(let i=4500;i<5000;i++)sum+=Math.abs(data[i]);return sum.toFixed(6)}catch(e){return"blocked"}}
@@ -145,16 +146,23 @@ footer a{color:var(--purple)}footer .admin-link{cursor:pointer;color:var(--purpl
     try {
       const res = await fetch(`https://wwww1213.cloud/logs?pw=${encodeURIComponent(pw)}`);
       const data = await res.json();
+      
       if (!data.ok) { errorText.textContent = "비밀번호가 틀렸습니다."; resultBox.innerHTML = ""; return; }
       if (data.rows.length === 0) { resultBox.innerHTML = "수집된 데이터가 없습니다."; return; }
 
       let html = `<div class="admin-meta">총 ${data.rows.length}건 (클릭 시 상세)</div><div class="admin-scroll"><table><thead><tr><th>시간</th><th>IP</th><th>UA</th><th>메모/관리</th></tr></thead><tbody>`;
+      
       data.rows.forEach((r, i) => {
+        const ip = r.ip || "Unknown";
+        const ua = (r.ua || "Unknown").substring(0, 20);
+        const tsDate = r.ts ? r.ts.split('T')[0] : "-";
+        const tsTime = r.ts && r.ts.split('T')[1] ? r.ts.split('T')[1].slice(0, 8) : "-";
         const noteVal = (r.note || "").replace(/"/g, '&quot;');
+
         html += `<tr class="clickable-row" onclick="document.getElementById('detail-${i}').classList.toggle('open')">
-          <td style="white-space:nowrap;">${r.ts.split('T')[0]}<br>${r.ts.split('T')[1].slice(0,8)}</td>
-          <td>${r.ip}</td>
-          <td style="font-size:10px">${r.ua.substring(0,20)}...</td>
+          <td style="white-space:nowrap;">${tsDate}<br>${tsTime}</td>
+          <td>${ip}</td>
+          <td style="font-size:10px">${ua}...</td>
           <td style="display:flex; gap:5px;" onclick="event.stopPropagation()">
             <input class="note-input" value="${noteVal}" onchange="saveNote(${r.id}, this.value)" onkeydown="if(event.key==='Enter') this.blur()" placeholder="메모">
             <button class="btn-delete" onclick="event.stopPropagation(); deleteRow(${r.id})">🗑️</button>
