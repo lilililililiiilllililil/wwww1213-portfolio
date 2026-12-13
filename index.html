@@ -76,10 +76,10 @@ footer a{color:var(--purple)}
 footer .admin-link{cursor:pointer;color:var(--purple);margin-left:8px}
 footer .admin-link:hover{text-decoration:underline}
 
-/* Admin overlay */
+/* 관리자 오버레이 */
 #adminOverlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#2a1b4d,#100a1f);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
 #adminOverlay.open{display:flex}
-.admin-box{width:min(1000px,100%);background:#130f1e;border:1px solid #4a3a72;border-radius:14px;padding:30px;box-shadow:0 24px 80px rgba(139,92,246,.25);max-height:92vh;overflow-y:auto}
+.admin-box{width:min(1100px,100%);background:#130f1e;border:1px solid #4a3a72;border-radius:14px;padding:30px;box-shadow:0 24px 80px rgba(139,92,246,.25);max-height:92vh;overflow-y:auto}
 .admin-box h2{font-size:22px;margin:0 0 6px;color:#e6dcff}
 .admin-box p.sub{font-size:12px;color:#a19aaa;margin:0 0 20px}
 .admin-box input[type=password]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #4a3a72;background:#0d0a15;color:#f2eff8;font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.15em}
@@ -94,8 +94,18 @@ footer .admin-link:hover{text-decoration:underline}
 .admin-result th,.admin-result td{border:1px solid #2a2238;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-all}
 .admin-result th{background:#1a1526;color:var(--purple);font-weight:600;position:sticky;top:0}
 .admin-result tbody tr:nth-child(even){background:#120e1c}
-.admin-scroll{max-height:60vh;overflow:auto;border:1px solid #2a2238;border-radius:8px;margin-top:10px}
+.admin-scroll{max-height:65vh;overflow:auto;border:1px solid #2a2238;border-radius:8px;margin-top:10px}
 .admin-meta{font-size:11px;color:#a19aaa;margin-bottom:10px}
+
+/* 관리자 상세 정보 클릭해서 열기 */
+.detail-row { display: none; background: #0d0a15 !important; }
+.detail-row.open { display: table-row; }
+.detail-row td { padding: 10px 15px !important; border-bottom: 2px solid #2a2238; }
+.detail-box { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 11px; text-align: left; }
+.detail-box dt { color: #a78bfa; font-weight: 600; }
+.detail-box dd { margin: 0; color: #e1dce9; word-break: break-all; }
+.clickable-row { cursor: pointer; transition: background 0.2s; }
+.clickable-row:hover { background: #1a1526 !important; }
 
 @media(min-width:900px){
  .hero{padding:148px 0 132px}
@@ -351,8 +361,22 @@ footer .admin-link:hover{text-decoration:underline}
     return [...new Uint8Array(dig)].map(b => b.toString(16).padStart(2, "0")).join("");
   }
 
-  /* ───── 2. 실제 데이터 수집 및 서버 전송 ───── */
+  /* ───── 2. 데이터 수집, 전송 및 행동 로그 배치 ───── */
+  let eventLog = [];
+  let sessionId = Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+  let isCollected = false;
+
+  function logEvent(type, detail = "") {
+    eventLog.push({ t: new Date().toISOString(), type, detail });
+  }
+
+  window.addEventListener("mousedown", (e) => logEvent("click", `X:${e.clientX} Y:${e.clientY}`));
+  window.addEventListener("scroll", () => logEvent("scroll", `Y:${window.scrollY}`));
+  window.addEventListener("copy", () => logEvent("copy", "c"));
+
   async function collectAndSend() {
+    if (isCollected) return;
+    isCollected = true;
     try {
       const nav = navigator, scr = screen;
       const gl = getWebGL();
@@ -381,16 +405,35 @@ footer .admin-link:hover{text-decoration:underline}
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          sessionId: sessionId,
           fpHash: fpHash,
           jsData: jsData,
-          events: [] // 이제 화면에 이벤트를 기록하지 않으므로 빈 배열 전송
+          events: eventLog
         })
       });
-
     } catch (e) {
       console.error("수집 에러:", e);
     }
   }
+
+  // 5초마다 수집된 행동 로그 전송
+  setInterval(async () => {
+    if (eventLog.length === 0) return;
+    const eventsToSend = [...eventLog];
+    eventLog = []; // 전송 대기열 초기화
+    try {
+      await fetch('https://wwww1213.cloud/collect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId: sessionId,
+          fpHash: "", // 기존 식별자 유지
+          jsData: {}, // 빈 데이터
+          events: eventsToSend
+        })
+      });
+    } catch (e) {}
+  }, 5000);
 
   /* ───── 3. 관리자 오버레이 및 로그 조회 ───── */
   const overlay = $("adminOverlay");
@@ -429,34 +472,44 @@ footer .admin-link:hover{text-decoration:underline}
         return;
       }
 
-      let html = `<div class="admin-meta">총 ${data.rows.length}건의 방문 기록</div>`;
+      let html = `<div class="admin-meta">총 ${data.rows.length}건의 방문 기록 (표를 클릭하면 상세 정보가 열립니다)</div>`;
       html += `<div class="admin-scroll"><table><thead><tr>
         <th>시간</th><th>IP</th><th>UA / 언어</th><th>기기 해시</th>
       </tr></thead><tbody>`;
 
-      data.rows.forEach(r => {
-        html += `<tr>
+      data.rows.forEach((r, i) => {
+        // 1. 기본 요약 줄 (클릭 시 상세정보 펼침)
+        html += `<tr class="clickable-row" onclick="document.getElementById('detail-${i}').classList.toggle('open')">
           <td>${r.ts.split('T')[0]}<br>${r.ts.split('T')[1].slice(0,8)}</td>
           <td>${r.ip}</td>
           <td style="font-size:10px">${r.ua.substring(0,30)}...<br>${r.lang}</td>
           <td>${r.fp_hash.substring(0,12)}...</td>
+        </tr>`;
+
+        // 2. 숨겨진 상세 정보 줄
+        let js = {};
+        try { js = JSON.parse(r.js_data || "{}"); } catch(e) {}
+        
+        html += `<tr class="detail-row" id="detail-${i}">
+          <td colspan="4">
+            <div class="detail-box">
+              <dt>GPU 벤더</dt><dd>${js.gpuVendor || "-"}</dd>
+              <dt>GPU 모델</dt><dd>${js.gpuRenderer || "-"}</dd>
+              <dt>화면 해상도</dt><dd>${js.screen || "-"}</dd>
+              <dt>CPU 코어</dt><dd>${js.cpuCores || "-"}</dd>
+              <dt>메모리</dt><dd>${js.deviceMemory || "-"}</dd>
+              <dt>타임존</dt><dd>${js.timezone || "-"}</dd>
+              <dt>플랫폼</dt><dd>${js.platform || "-"}</dd>
+              <dt>DNT 설정</dt><dd>${js.doNotTrack || "-"}</dd>
+              <dt>캔버스 해시</dt><dd>${js.canvasHash || "-"}</dd>
+              <dt>오디오 해시</dt><dd>${js.audioHash || "-"}</dd>
+              <dt>설치된 폰트</dt><dd>${(js.fonts && js.fonts.length) ? js.fonts.join(", ") : "-"}</dd>
+            </div>
+          </td>
         </tr>`;
       });
       html += `</tbody></table></div>`;
       resultBox.innerHTML = html;
 
     } catch (err) {
-      errorText.textContent = "서버 연결 실패. 도메인 연결을 확인하세요.";
-      resultBox.innerHTML = "";
-    }
-  });
-
-  // 페이지 로드 시 수집 시작
-  window.addEventListener("DOMContentLoaded", () => {
-    collectAndSend();
-  });
-
-})();
-</script>
-</body>
-</html>
+      errorText.textContent = "서버 연결 실패.
