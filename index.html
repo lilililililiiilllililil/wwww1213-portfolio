@@ -65,9 +65,7 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .contact-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px 20px;background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;transition:border-color .2s,transform .2s,background .2s}
 .contact-card:hover{border-color:#654c91;transform:translateY(-3px);background:linear-gradient(145deg,#1a1626,#12101a)}
-.contact-thumb{width:64px;height:64px;border-radius:16px;background:#211a31;border:1px solid #49356b;display:grid;place-items:center;overflow:hidden;color:var(--purple);font-weight:800;font-size:20px;letter-spacing:.02em}
-.contact-thumb svg{width:28px;height:28px;fill:currentColor}
-.contact-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.contact-thumb{width:64px;height:64px;border-radius:16px;background:#211a31;border:1px solid #49356b;display:flex;align-items:center;justify-content:center;color:#e6dcff;font-weight:800;font-size:20px;line-height:1}
 .contact-name{font-size:15px;font-weight:650;color:var(--text)}
 
 footer{border-top:1px solid var(--line);padding:26px 0 38px;color:#716a7b;font-size:11px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.04em}
@@ -111,7 +109,6 @@ footer a{color:var(--purple)}
  .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
  .contact-card{padding:18px 10px;gap:10px}
  .contact-thumb{width:50px;height:50px;border-radius:13px;font-size:16px}
- .contact-thumb svg{width:22px;height:22px}
  .contact-name{font-size:13px}
  footer{padding:20px 0 28px}
 }
@@ -186,19 +183,17 @@ footer a{color:var(--purple)}
   <div class="section-top"><div><div class="section-label">04 — CONTACT ME</div><h2>Contact Me</h2></div><div class="section-aside">CHANNELS</div></div>
   <div class="contact-grid">
    <a class="contact-card" href="https://x.com/wwww_1213" target="_blank" rel="noopener noreferrer">
-    <div class="contact-thumb">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </div>
+    <div class="contact-thumb">X</div>
     <span class="contact-name">Twitter</span>
    </a>
 
    <a class="contact-card" href="https://t.me/WWWW_12133" target="_blank" rel="noopener noreferrer">
-    <div class="contact-thumb">TG</div>
+    <div class="contact-thumb">T</div>
     <span class="contact-name">Telegram</span>
    </a>
 
    <a class="contact-card" href="https://discord.com/users/1551051121034924124" target="_blank" rel="noopener noreferrer">
-    <div class="contact-thumb">DC</div>
+    <div class="contact-thumb">D</div>
     <span class="contact-name">Discord</span>
    </a>
   </div>
