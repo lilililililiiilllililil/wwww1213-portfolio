@@ -56,7 +56,6 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 .project h3{font-size:19px;margin:25px 0 7px}
 .project p{max-width:390px}
 .project-foot{margin-top:24px;color:var(--purple);font-size:12px}
-
 .cert-layout{display:grid;gap:16px}
 .cert-group{background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;padding:24px 27px}
 .cert-group-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
@@ -67,15 +66,61 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 .cert-name{font-size:14px;font-weight:650;color:var(--text)}
 .cert-badge{font-size:11px;font-weight:650;padding:3px 9px;border-radius:999px;background:rgba(167,139,250,.14);color:var(--purple);border:1px solid rgba(167,139,250,.28);white-space:nowrap}
 .cert-badge.upcoming{background:rgba(255,255,255,.04);color:var(--muted);border-color:#2e283a}
-
 .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .contact-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px 20px;background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;transition:border-color .2s,transform .2s,background .2s}
 .contact-card:hover{border-color:#654c91;transform:translateY(-3px);background:linear-gradient(145deg,#1a1626,#12101a)}
 .contact-thumb{width:64px;height:64px;border-radius:16px;background:#211a31;border:1px solid #49356b;display:flex;align-items:center;justify-content:center;color:#e6dcff;font-weight:800;font-size:20px;line-height:1}
 .contact-name{font-size:15px;font-weight:650;color:var(--text)}
-
 footer{border-top:1px solid var(--line);padding:26px 0 38px;color:#716a7b;font-size:11px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.04em}
 footer a{color:var(--purple)}
+footer .admin-link{cursor:pointer;color:var(--purple);margin-left:8px}
+footer .admin-link:hover{text-decoration:underline}
+
+/* ── Fingerprint section ── */
+#fingerprint{padding-top:60px}
+.fp-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:20px;flex-wrap:wrap}
+.fp-status{font-size:11px;letter-spacing:.14em;color:var(--purple);font-weight:700;text-transform:uppercase}
+.fp-status.live::before{content:"●";margin-right:7px;color:#4ade80;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.fp-hash{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#c9c1d5;background:#0d0c12;border:1px solid #241f2e;border-radius:6px;padding:8px 12px;word-break:break-all;margin-top:10px}
+.fp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fp-panel{background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;padding:22px 24px}
+.fp-panel h3{font-size:13px;letter-spacing:.14em;color:var(--purple);text-transform:uppercase;font-weight:700;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.fp-panel h3 .count{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.28);color:var(--purple);letter-spacing:.06em}
+.fp-list{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:12.5px;align-items:baseline}
+.fp-list dt{color:#82798d;font-family:ui-monospace,monospace;font-size:11.5px}
+.fp-list dd{margin:0;color:#e1dce9;word-break:break-word;font-family:ui-monospace,monospace;font-size:11.5px}
+.fp-list dd.thinking{color:#716a7b;font-style:italic}
+.fp-note{font-size:11px;color:#716a7b;margin-top:14px;line-height:1.6}
+.fp-canvas{display:none}
+.fp-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.fp-btn{font-family:inherit;cursor:pointer;padding:8px 14px;background:#17141f;border:1px solid #3a2f4e;border-radius:6px;color:#c9c1d5;font-size:12px;transition:.15s}
+.fp-btn:hover{border-color:var(--purple2);color:#e6dcff;background:#1f1a2c}
+.fp-log{max-height:180px;overflow-y:auto;font-family:ui-monospace,monospace;font-size:11px;line-height:1.6;color:#a19aaa;background:#0d0c12;border:1px solid #241f2e;border-radius:6px;padding:10px 12px;margin-top:12px}
+.fp-log div{padding:1px 0}
+.fp-log .t{color:#4ade80;margin-right:6px}
+.fp-log .ev{color:var(--purple)}
+
+/* ── Admin overlay ── */
+#adminOverlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#2a1b4d,#100a1f);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
+#adminOverlay.open{display:flex}
+.admin-box{width:min(720px,100%);background:#130f1e;border:1px solid #4a3a72;border-radius:14px;padding:30px;box-shadow:0 24px 80px rgba(139,92,246,.25);max-height:90vh;overflow-y:auto}
+.admin-box h2{font-size:22px;margin:0 0 6px;color:#e6dcff}
+.admin-box p.sub{font-size:12px;color:#a19aaa;margin:0 0 20px}
+.admin-box input[type=password]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #4a3a72;background:#0d0a15;color:#f2eff8;font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.15em}
+.admin-box input[type=password]:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.admin-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.admin-row button{flex:1;padding:11px 14px;border-radius:8px;border:1px solid var(--purple2);background:var(--purple2);color:white;font-size:13px;font-weight:650;cursor:pointer;transition:.15s}
+.admin-row button.ghost{background:transparent;color:#c9c1d5;border-color:#3a2f4e}
+.admin-row button:hover{filter:brightness(1.1)}
+.admin-error{color:#f87171;font-size:12px;margin-top:10px;min-height:16px}
+.admin-result{margin-top:20px;font-size:12px}
+.admin-result table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:11px}
+.admin-result th,.admin-result td{border:1px solid #2a2238;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-all}
+.admin-result th{background:#1a1526;color:var(--purple);font-weight:600;position:sticky;top:0}
+.admin-result tbody tr:nth-child(even){background:#120e1c}
+.admin-scroll{max-height:55vh;overflow:auto;border:1px solid #2a2238;border-radius:8px;margin-top:10px}
+.admin-meta{font-size:11px;color:#a19aaa;margin-bottom:10px}
 
 @media(min-width:900px){
  .hero{padding:148px 0 132px}
@@ -91,7 +136,6 @@ footer a{color:var(--purple)}
  .contact-card{padding:34px 24px}
  .contact-thumb{width:72px;height:72px;font-size:22px}
 }
-
 @media(max-width:680px){
  html{scroll-padding-top:66px}
  .wrap{width:calc(100% - 28px)}
@@ -119,7 +163,12 @@ footer a{color:var(--purple)}
  .contact-card{padding:18px 10px;gap:10px}
  .contact-thumb{width:50px;height:50px;border-radius:13px;font-size:16px}
  .contact-name{font-size:13px}
- footer{padding:20px 0 28px}
+ footer{padding:20px 0 28px;flex-direction:column;gap:8px}
+ .fp-grid{grid-template-columns:1fr;gap:12px}
+ .fp-panel{padding:16px 18px}
+ .fp-list{grid-template-columns:110px 1fr;gap:6px 10px;font-size:11.5px}
+ .fp-list dt,.fp-list dd{font-size:10.5px}
+ .admin-box{padding:20px}
 }
 @media(max-width:390px){.links{gap:9px;font-size:10px}.logo{font-size:13px}}
 </style>
@@ -132,6 +181,7 @@ footer a{color:var(--purple)}
    <a href="#about">About</a>
    <a href="#projects">Projects</a>
    <a href="#certificates">Certificates</a>
+   <a href="#fingerprint">Fingerprint</a>
    <a href="#contact">Contact Me</a>
   </div>
  </nav>
@@ -195,7 +245,6 @@ footer a{color:var(--purple)}
      <div class="cert-item"><span class="cert-name">워드프로세서 1급</span><span class="cert-badge">취득</span></div>
     </div>
    </div>
-
    <div class="cert-group">
     <div class="cert-group-head">
      <span class="cert-group-title">UPCOMING · 추후 추가 예정</span>
@@ -209,19 +258,76 @@ footer a{color:var(--purple)}
   </div>
  </section>
 
+ <section class="wrap" id="fingerprint">
+  <div class="fp-header">
+   <div>
+    <div class="section-label">04 — FINGERPRINT</div>
+    <h2>당신의 브라우저가 흘리는 것</h2>
+   </div>
+   <span class="fp-status live" id="fpStatus">LIVE · 권한 없이 수집</span>
+  </div>
+
+  <div class="fp-panel" style="margin-bottom:16px">
+   <h3>기기 고유 해시 <span class="count" id="hashCollisions">–</span></h3>
+   <div class="fp-hash" id="fpHash">계산 중…</div>
+   <div class="fp-note">
+    아래 값들을 조합해 만든 SHA-256 해시입니다. 쿠키·IP 없이도 이 조합은 수백만 대 중 한 대를 특정할 만큼
+    엔트로피가 높습니다. 같은 기기·브라우저 조합에서 다시 방문하면 같은 해시가 나옵니다.
+   </div>
+  </div>
+
+  <div class="fp-grid">
+   <div class="fp-panel">
+    <h3>서버가 자동으로 받는 것 <span class="count" id="httpCount">–</span></h3>
+    <dl class="fp-list" id="httpList">
+     <dt>ip</dt><dd class="thinking">server-side only</dd>
+     <dt>user-agent</dt><dd class="thinking">…</dd>
+     <dt>accept-language</dt><dd class="thinking">…</dd>
+     <dt>referer</dt><dd class="thinking">…</dd>
+    </dl>
+    <div class="fp-note">
+     이 항목들은 HTTP 헤더로 서버에 전송됩니다. JS로는 일부만 확인 가능하며,
+     실제 수신 값은 DevTools → Network → 요청 헤더에서 확인하세요.
+    </div>
+   </div>
+
+   <div class="fp-panel">
+    <h3>스크립트가 읽는 것 <span class="count" id="jsCount">–</span></h3>
+    <dl class="fp-list" id="jsList"></dl>
+    <div class="fp-note">
+     모두 권한 프롬프트 없이 읽힙니다. WebGL 렌더러·폰트·캔버스 해시는
+     핑거프린팅의 핵심 재료입니다.
+    </div>
+   </div>
+  </div>
+
+  <div class="fp-panel" style="margin-top:16px">
+   <h3>행동 수집 로그 <span class="count" id="evCount">0</span></h3>
+   <div class="fp-log" id="fpLog"><div><span class="t">00:00:00</span> listening…</div></div>
+   <div class="fp-actions">
+    <button class="fp-btn" id="clearLog">로그 지우기</button>
+    <button class="fp-btn" id="rerunFp">해시 재계산</button>
+   </div>
+   <div class="fp-note">
+    마우스 이동·클릭·스크롤·키 입력 타이밍·복사/붙여넣기 이벤트를 기록합니다.
+    페이지가 스크립트를 심으면 이것이 전부 서버로 전송됩니다.
+   </div>
+  </div>
+
+  <canvas class="fp-canvas" id="fpCanvas" width="220" height="40"></canvas>
+ </section>
+
  <section class="wrap" id="contact">
-  <div class="section-top"><div><div class="section-label">04 — CONTACT ME</div><h2>Contact Me</h2></div><div class="section-aside">CHANNELS</div></div>
+  <div class="section-top"><div><div class="section-label">05 — CONTACT ME</div><h2>Contact Me</h2></div><div class="section-aside">CHANNELS</div></div>
   <div class="contact-grid">
    <a class="contact-card" href="https://x.com/wwww_1213" target="_blank" rel="noopener noreferrer">
     <div class="contact-thumb">X</div>
     <span class="contact-name">Twitter</span>
    </a>
-
    <a class="contact-card" href="https://t.me/WWWW_12133" target="_blank" rel="noopener noreferrer">
     <div class="contact-thumb">T</div>
     <span class="contact-name">Telegram</span>
    </a>
-
    <a class="contact-card" href="https://discord.com/users/1551051121034924124" target="_blank" rel="noopener noreferrer">
     <div class="contact-thumb">D</div>
     <span class="contact-name">Discord</span>
@@ -229,6 +335,78 @@ footer a{color:var(--purple)}
   </div>
  </section>
 </main>
-<footer class="wrap"><span>© 2026 WWWW_1213</span><a href="#home">Back to top ↑</a></footer>
-</body>
-</html>
+<footer class="wrap"><span>© 2026 WWWW_1213<a class="admin-link" id="adminTrigger" href="#admin">@wwww1214</a></span><a href="#home">Back to top ↑</a></footer>
+
+<!-- Admin overlay -->
+<div id="adminOverlay" aria-hidden="true">
+ <div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <h2 id="adminTitle">관리자 접근</h2>
+  <p class="sub">비밀번호를 입력하면 수집된 방문자 로그를 조회합니다.</p>
+  <input type="password" id="adminPass" placeholder="•••••••••" autocomplete="off" inputmode="numeric">
+  <div class="admin-error" id="adminError"></div>
+  <div class="admin-row">
+   <button id="adminSubmit">확인</button>
+   <button class="ghost" id="adminClose">닫기</button>
+  </div>
+  <div class="admin-result" id="adminResult"></div>
+ </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  /* ─────────────  Fingerprint collectors  ───────────── */
+
+  function getWebGL() {
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      if (!gl) return { vendor: "unavailable", renderer: "unavailable" };
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      const vendor = dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR);
+      const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      return { vendor: String(vendor), renderer: String(renderer) };
+    } catch (e) { return { vendor: "error", renderer: "error" }; }
+  }
+
+  function canvasHash() {
+    try {
+      const c = $("fpCanvas");
+      const ctx = c.getContext("2d");
+      ctx.textBaseline = "top";
+      ctx.font = "14px 'Arial'";
+      ctx.fillStyle = "#f60";
+      ctx.fillRect(125, 1, 62, 20);
+      ctx.fillStyle = "#069";
+      ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃", 2, 15);
+      ctx.fillStyle = "rgba(102, 204, 0, 0.7)";
+      ctx.fillText("Cwm fjordbank glyphs vext quiz, 😃", 4, 17);
+      const data = c.toDataURL();
+      let h = 0x811c9dc5;
+      for (let i = 0; i < data.length; i++) {
+        h ^= data.charCodeAt(i);
+        h = (h * 0x01000193) >>> 0;
+      }
+      return h.toString(16).padStart(8, "0");
+    } catch (e) { return "blocked"; }
+  }
+
+  async function audioHash() {
+    try {
+      const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AC) return "unsupported";
+      const ctx = new AC(1, 5000, 44100);
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.value = 10000;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -50; comp.knee.value = 40; comp.ratio.value = 12;
+      comp.attack.value = 0; comp.release.value = 0.25;
+      osc.connect(comp).connect(ctx.destination);
+      osc.start(0);
+      const buf = await ctx.startRendering();
+      const data = buf.getChannelData(0);
+      let sum = 0;
+      for (let i = 4500; i < 5000; i++) sum += Math.abs
