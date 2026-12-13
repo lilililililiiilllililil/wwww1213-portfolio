@@ -61,6 +61,16 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 .certificate-icon{width:42px;height:42px;flex:none;border-radius:10px;background:#211a31;color:var(--purple);display:grid;place-items:center;font-size:18px}
 .certificate-box strong{display:block;font-size:14px;font-weight:650}
 .certificate-box p{font-size:12px;color:var(--muted);margin:3px 0 0}
+
+/* Contact Me 카드 */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contact-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px 20px;background:linear-gradient(145deg,#15131d,#100f16);border:1px solid var(--line);border-radius:11px;transition:border-color .2s,transform .2s,background .2s}
+.contact-card:hover{border-color:#654c91;transform:translateY(-3px);background:linear-gradient(145deg,#1a1626,#12101a)}
+.contact-thumb{width:64px;height:64px;border-radius:16px;background:#211a31;border:1px solid #49356b;display:grid;place-items:center;overflow:hidden;color:var(--purple)}
+.contact-thumb svg{width:30px;height:30px;fill:currentColor}
+.contact-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.contact-name{font-size:15px;font-weight:650;color:var(--text)}
+
 footer{border-top:1px solid var(--line);padding:26px 0 38px;color:#716a7b;font-size:11px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.04em}
 footer a{color:var(--purple)}
 
@@ -79,12 +89,15 @@ footer a{color:var(--purple)}
  .about-grid{grid-template-columns:.8fr 1.6fr;gap:20px}
  .cards{gap:20px}
  .project{min-height:220px;padding:30px}
+ .contact-grid{gap:20px}
+ .contact-card{padding:34px 24px}
+ .contact-thumb{width:72px;height:72px}
 }
 
 @media(max-width:680px){
  .wrap{width:calc(100% - 36px)}
  nav{height:66px}
- .links{gap:17px;font-size:11px}
+ .links{gap:13px;font-size:11px}
  .hero{padding:112px 0 95px}
  .hero:before{width:300px;height:300px;right:-100px;top:25px}
  h1{font-size:clamp(43px,12vw,66px)}
@@ -96,15 +109,25 @@ footer a{color:var(--purple)}
  .panel{padding:22px}
  .project{min-height:185px}
  .certificate-box{padding:20px}
+ .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .contact-card{padding:18px 10px;gap:10px}
+ .contact-thumb{width:50px;height:50px;border-radius:13px}
+ .contact-thumb svg{width:24px;height:24px}
+ .contact-name{font-size:13px}
 }
-@media(max-width:370px){.links{gap:11px;font-size:10px}.logo{font-size:13px}}
+@media(max-width:390px){.links{gap:9px;font-size:10px}.logo{font-size:13px}}
 </style>
 </head>
 <body>
 <header>
  <nav class="wrap">
   <a class="logo" href="#home">WWWW_1213<span>.</span></a>
-  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a></div>
+  <div class="links">
+   <a href="#about">About</a>
+   <a href="#projects">Projects</a>
+   <a href="#certificates">Certificates</a>
+   <a href="#contact">Contact Me</a>
+  </div>
  </nav>
 </header>
 <main>
@@ -125,7 +148,7 @@ footer a{color:var(--purple)}
      <div class="side-row"><span>HANDLE</span><strong>WWWW_1213</strong></div>
      <div class="side-row"><span>DOMAIN</span><strong>wwww1213.cloud</strong></div>
      <div class="side-row"><span>FOCUS</span><strong>Learn · Make · Improve</strong></div>
-     <div class="side-row"><span>SECTIONS</span><strong>03 Modules</strong></div>
+     <div class="side-row"><span>SECTIONS</span><strong>04 Modules</strong></div>
     </div>
     <div class="side-foot"><span>Archive</span><span>Active</span></div>
    </aside>
@@ -172,7 +195,17 @@ footer a{color:var(--purple)}
    <div><strong>자격증 정보를 준비 중입니다.</strong><p>취득한 자격증의 정확한 명칭과 취득 연도를 추가할 수 있습니다.</p></div>
   </div>
  </section>
-</main>
-<footer class="wrap"><span>© 2026 WWWW_1213</span><a href="#home">Back to top ↑</a></footer>
-</body>
-</html>
+
+ <section class="wrap" id="contact">
+  <div class="section-top"><div><div class="section-label">04 — CONTACT ME</div><h2>Contact Me</h2></div><div class="section-aside">CHANNELS</div></div>
+  <div class="contact-grid">
+   <a class="contact-card" href="https://x.com/wwww_1213" target="_blank" rel="noopener noreferrer">
+    <div class="contact-thumb">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </div>
+    <span class="contact-name">Twitter</span>
+   </a>
+
+   <a class="contact-card" href="https://t.me/WWWW_12133" target="_blank" rel="noopener noreferrer">
+    <div class="contact-thumb">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 
