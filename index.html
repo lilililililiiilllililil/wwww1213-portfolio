@@ -26,7 +26,6 @@ nav{height:76px;display:flex;align-items:center;justify-content:space-between}
 .links a:hover{color:var(--purple)}
 .hero{padding:142px 0 130px;position:relative}
 .hero:before{content:"";position:absolute;width:480px;height:480px;right:-80px;top:30px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.13),rgba(139,92,246,0) 68%);pointer-events:none}
-.hero-side{display:none}
 .overline{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);font-weight:700}
 h1{font-size:clamp(48px,8vw,88px);line-height:1.08;letter-spacing:-.075em;margin:24px 0 20px;font-weight:760}
 h1 .accent{color:var(--purple)}
@@ -74,46 +73,47 @@ h2{font-size:30px;letter-spacing:-.05em;margin:5px 0 0}
 footer{border-top:1px solid var(--line);padding:26px 0 38px;color:#716a7b;font-size:11px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.04em}
 footer a{color:var(--purple)}
 
-/* PC 전용 레이아웃 (900px 이상) */
+/* PC 전용 비율·간격 (900px 이상) */
 @media(min-width:900px){
- .hero{padding:118px 0 112px}
- .hero-layout{display:grid;grid-template-columns:1.25fr .82fr;gap:36px;align-items:center}
- h1{font-size:clamp(54px,5.8vw,78px);margin:20px 0 18px}
- .hero-side{display:block;background:linear-gradient(155deg,#161321,#0e0d14);border:1px solid var(--line);border-radius:12px;padding:24px}
- .side-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--purple);letter-spacing:.14em;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(167,139,250,.14)}
- .side-rows{display:grid;gap:12px;font-size:13px}
- .side-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;background:rgba(21,19,30,.75);border:1px solid rgba(255,255,255,.04)}
- .side-row span{color:var(--muted)}
- .side-row strong{color:var(--text);font-weight:600;text-align:right}
- .side-foot{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+ .hero{padding:148px 0 132px}
+ h1{font-size:clamp(56px,6.2vw,88px);margin:24px 0 20px}
  .about-grid{grid-template-columns:.8fr 1.6fr;gap:20px}
+ .panel{padding:30px}
  .cards{gap:20px}
- .project{min-height:220px;padding:30px}
+ .project{min-height:220px}
  .contact-grid{gap:20px}
  .contact-card{padding:34px 24px}
  .contact-thumb{width:72px;height:72px}
 }
 
+/* 모바일 규격 축소 (680px 이하) */
 @media(max-width:680px){
- .wrap{width:calc(100% - 36px)}
- nav{height:66px}
- .links{gap:13px;font-size:11px}
- .hero{padding:112px 0 95px}
- .hero:before{width:300px;height:300px;right:-100px;top:25px}
- h1{font-size:clamp(43px,12vw,66px)}
- .lead{font-size:14px}
- section{padding:54px 0}
- .section-top{margin-bottom:20px}
- h2{font-size:26px}
- .about-grid,.cards{grid-template-columns:1fr}
- .panel{padding:22px}
- .project{min-height:185px}
- .certificate-box{padding:20px}
+ html{scroll-padding-top:66px}
+ .wrap{width:calc(100% - 28px)}
+ nav{height:58px}
+ .links{gap:12px;font-size:11px}
+ .hero{padding:64px 0 56px}
+ .hero:before{width:240px;height:240px;right:-80px;top:15px}
+ h1{font-size:clamp(34px,10vw,52px);margin:16px 0 14px}
+ .lead{font-size:14px;line-height:1.75}
+ .hero-bottom{flex-wrap:wrap;gap:12px;margin-top:24px}
+ section{padding:36px 0}
+ .section-top{margin-bottom:14px}
+ h2{font-size:22px}
+ .about-grid,.cards{grid-template-columns:1fr;gap:12px}
+ .panel{padding:18px}
+ .profile-mark{width:38px;height:38px;font-size:16px;margin-bottom:14px;border-radius:10px}
+ .info-list{grid-template-columns:88px 1fr;row-gap:9px;font-size:12px}
+ .project{min-height:auto;padding:18px}
+ .project h3{margin:16px 0 6px;font-size:17px}
+ .project-foot{margin-top:14px}
+ .certificate-box{padding:16px;gap:12px}
  .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
  .contact-card{padding:18px 10px;gap:10px}
  .contact-thumb{width:50px;height:50px;border-radius:13px}
  .contact-thumb svg{width:24px;height:24px}
  .contact-name{font-size:13px}
+ footer{padding:20px 0 28px}
 }
 @media(max-width:390px){.links{gap:9px;font-size:10px}.logo{font-size:13px}}
 </style>
@@ -132,26 +132,12 @@ footer a{color:var(--purple)}
 </header>
 <main>
  <section class="hero wrap" id="home">
-  <div class="hero-layout">
-   <div>
-    <div class="overline">PERSONAL PORTFOLIO</div>
-    <h1>Building things.<br><span class="accent">Learning always.</span></h1>
-    <p class="lead">안녕하세요, WWWW_1213입니다.<br>관심 있는 기술을 배우고 직접 시도하며, 그 과정과 결과를 차분히 기록합니다.</p>
-    <div class="hero-bottom">
-     <a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
-     <span class="small-note">A little progress, every day.</span>
-    </div>
-   </div>
-   <aside class="hero-side" aria-label="Workspace overview">
-    <div class="side-head"><span>DESKTOP OVERVIEW</span><span>2026</span></div>
-    <div class="side-rows">
-     <div class="side-row"><span>HANDLE</span><strong>WWWW_1213</strong></div>
-     <div class="side-row"><span>DOMAIN</span><strong>wwww1213.cloud</strong></div>
-     <div class="side-row"><span>FOCUS</span><strong>Learn · Make · Improve</strong></div>
-     <div class="side-row"><span>SECTIONS</span><strong>04 Modules</strong></div>
-    </div>
-    <div class="side-foot"><span>Archive</span><span>Active</span></div>
-   </aside>
+  <div class="overline">PERSONAL PORTFOLIO</div>
+  <h1>Building things.<br><span class="accent">Learning always.</span></h1>
+  <p class="lead">안녕하세요, WWWW_1213입니다.<br>관심 있는 기술을 배우고 직접 시도하며, 그 과정과 결과를 차분히 기록합니다.</p>
+  <div class="hero-bottom">
+   <a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
+   <span class="small-note">A little progress, every day.</span>
   </div>
  </section>
 
@@ -208,4 +194,4 @@ footer a{color:var(--purple)}
 
    <a class="contact-card" href="https://t.me/WWWW_12133" target="_blank" rel="noopener noreferrer">
     <div class="contact-thumb">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.16
