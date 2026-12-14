@@ -148,16 +148,34 @@ footer a{color:var(--purple)}footer .admin-link{cursor:pointer;color:var(--purpl
       const data = await res.json();
       
       if (!data.ok) { errorText.textContent = "비밀번호가 틀렸습니다."; resultBox.innerHTML = ""; return; }
-      if (data.rows.length === 0) { resultBox.innerHTML = "수집된 데이터가 없습니다."; return; }
-
-      let html = `<div class="admin-meta">총 ${data.rows.length}건 (클릭 시 상세)</div><div class="admin-scroll"><table><thead><tr><th>시간</th><th>IP</th><th>UA</th><th>메모/관리</th></tr></thead><tbody>`;
       
-      data.rows.forEach((r, i) => {
-        const ip = r.ip || "Unknown";
-        const ua = (r.ua || "Unknown").substring(0, 20);
-        const tsDate = r.ts ? r.ts.split('T')[0] : "-";
-        const tsTime = r.ts && r.ts.split('T')[1] ? r.ts.split('T')[1].slice(0, 8) : "-";
+      // Unknown(빈 껍데기 로그) 제외 필터링
+      let validRows = data.rows.filter(r => r.ip && r.ip !== 'Unknown' && r.ua && r.ua !== 'Unknown');
+
+      // 중복 IP/기기 제거 (기기 해시 또는 IP 기준, 최신 기록만 남김)
+      let uniqueRows = [];
+      let seen = new Set();
+      for (let r of validRows) {
+        let key = r.fp_hash || r.ip; 
+        if (!seen.has(key)) {
+           seen.add(key);
+           uniqueRows.push(r);
+        }
+      }
+
+      if (uniqueRows.length === 0) { resultBox.innerHTML = "유효한 수집 데이터가 없습니다."; return; }
+
+      let html = `<div class="admin-meta">총 ${uniqueRows.length}명의 고유 방문자 (클릭 시 상세)</div><div class="admin-scroll"><table><thead><tr><th>시간(KST)</th><th>IP</th><th>UA</th><th>메모/관리</th></tr></thead><tbody>`;
+      
+      uniqueRows.forEach((r, i) => {
+        const ip = r.ip;
+        const ua = (r.ua || "").substring(0, 20);
         const noteVal = (r.note || "").replace(/"/g, '&quot;');
+
+        // 시간대를 한국 시간(KST)으로 변환
+        const d = new Date(r.ts);
+        const tsDate = d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' });
+        const tsTime = d.toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false });
 
         html += `<tr class="clickable-row" onclick="document.getElementById('detail-${i}').classList.toggle('open')">
           <td style="white-space:nowrap;">${tsDate}<br>${tsTime}</td>
